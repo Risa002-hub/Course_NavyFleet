@@ -1,0 +1,11 @@
+# Visual Studio / build output
+.vs/
+bin/
+obj/
+packages/
+TestResults/
+*.user
+*.suo
+
+# local backup copy (not part of the project)
+_backup_*/

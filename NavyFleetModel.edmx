@@ -1,0 +1,671 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+<Schema Namespace="NavyFleetModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="NavyFleetModelStoreContainer">
+    <EntitySet Name="Bases" EntityType="NavyFleetModel.Store.Bases" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Exercises" EntityType="NavyFleetModel.Store.Exercises" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ExerciseShips" EntityType="NavyFleetModel.Store.ExerciseShips" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Personnel" EntityType="NavyFleetModel.Store.Personnel" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Roles" EntityType="NavyFleetModel.Store.Roles" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Ships" EntityType="NavyFleetModel.Store.Ships" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ShipStatuses" EntityType="NavyFleetModel.Store.ShipStatuses" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ShipTypes" EntityType="NavyFleetModel.Store.ShipTypes" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Units" EntityType="NavyFleetModel.Store.Units" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Users" EntityType="NavyFleetModel.Store.Users" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="FK__ExerciseS__Exerc__5DCAEF64" Association="NavyFleetModel.Store.FK__ExerciseS__Exerc__5DCAEF64">
+      <End Role="Exercises" EntitySet="Exercises" />
+      <End Role="ExerciseShips" EntitySet="ExerciseShips" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ExerciseS__ShipI__5EBF139D" Association="NavyFleetModel.Store.FK__ExerciseS__ShipI__5EBF139D">
+      <End Role="Ships" EntitySet="Ships" />
+      <End Role="ExerciseShips" EntitySet="ExerciseShips" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Exercises__UnitI__571DF1D5" Association="NavyFleetModel.Store.FK__Exercises__UnitI__571DF1D5">
+      <End Role="Units" EntitySet="Units" />
+      <End Role="Exercises" EntitySet="Exercises" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Personnel__UnitI__52593CB8" Association="NavyFleetModel.Store.FK__Personnel__UnitI__52593CB8">
+      <End Role="Units" EntitySet="Units" />
+      <End Role="Personnel" EntitySet="Personnel" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ships__BaseID__440B1D61" Association="NavyFleetModel.Store.FK__Ships__BaseID__440B1D61">
+      <End Role="Bases" EntitySet="Bases" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ships__ShipTypeI__44FF419A" Association="NavyFleetModel.Store.FK__Ships__ShipTypeI__44FF419A">
+      <End Role="ShipTypes" EntitySet="ShipTypes" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ships__StatusID__46E78A0C" Association="NavyFleetModel.Store.FK__Ships__StatusID__46E78A0C">
+      <End Role="ShipStatuses" EntitySet="ShipStatuses" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Units__BaseID__4F7CD00D" Association="NavyFleetModel.Store.FK__Units__BaseID__4F7CD00D">
+      <End Role="Bases" EntitySet="Bases" />
+      <End Role="Units" EntitySet="Units" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__Personnel__6383C8BA" Association="NavyFleetModel.Store.FK__Users__Personnel__6383C8BA">
+      <End Role="Personnel" EntitySet="Personnel" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__RoleID__628FA481" Association="NavyFleetModel.Store.FK__Users__RoleID__628FA481">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Bases">
+    <Key>
+      <PropertyRef Name="BaseID" />
+    </Key>
+    <Property Name="BaseID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="BaseName" Type="nvarchar" Nullable="false" MaxLength="100" />
+    <Property Name="Location" Type="nvarchar" Nullable="false" MaxLength="150" />
+  </EntityType>
+  <EntityType Name="Exercises">
+    <Key>
+      <PropertyRef Name="ExerciseID" />
+    </Key>
+    <Property Name="ExerciseID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="UnitID" Type="int" Nullable="false" />
+    <Property Name="ExerciseDate" Type="date" Nullable="false" />
+    <Property Name="Location" Type="nvarchar" Nullable="false" MaxLength="150" />
+    <Property Name="IsConducted" Type="bit" Nullable="false" />
+    <Property Name="Score" Type="int" />
+    <Property Name="DurationHours" Type="int" />
+  </EntityType>
+  <EntityType Name="ExerciseShips">
+    <Key>
+      <PropertyRef Name="ExerciseID" />
+      <PropertyRef Name="ShipID" />
+    </Key>
+    <Property Name="ExerciseID" Type="int" Nullable="false" />
+    <Property Name="ShipID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Personnel">
+    <Key>
+      <PropertyRef Name="PersonnelID" />
+    </Key>
+    <Property Name="PersonnelID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="UnitID" Type="int" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="FirstName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Position" Type="nvarchar" Nullable="false" MaxLength="100" />
+    <Property Name="BirthDate" Type="date" Nullable="false" />
+    <Property Name="EnlistmentDate" Type="date" Nullable="false" />
+    <Property Name="YearsOfService" Type="int" StoreGeneratedPattern="Computed" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleID" />
+    </Key>
+    <Property Name="RoleID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="nvarchar" Nullable="false" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Ships">
+    <Key>
+      <PropertyRef Name="ShipID" />
+    </Key>
+    <Property Name="ShipID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="BaseID" Type="int" Nullable="false" />
+    <Property Name="ShipNumber" Type="nvarchar" Nullable="false" MaxLength="3" />
+    <Property Name="ShipName" Type="nvarchar" Nullable="false" MaxLength="100" />
+    <Property Name="ShipTypeID" Type="int" Nullable="false" />
+    <Property Name="CommissionDate" Type="date" Nullable="false" />
+    <Property Name="OperatingHours" Type="int" Nullable="false" />
+    <Property Name="CrewCapacity" Type="int" Nullable="false" />
+    <Property Name="StatusID" Type="int" Nullable="false" />
+    <Property Name="ImagePath" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="ShipStatuses">
+    <Key>
+      <PropertyRef Name="StatusID" />
+    </Key>
+    <Property Name="StatusID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="nvarchar" Nullable="false" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="ShipTypes">
+    <Key>
+      <PropertyRef Name="ShipTypeID" />
+    </Key>
+    <Property Name="ShipTypeID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="TypeName" Type="nvarchar" Nullable="false" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Units">
+    <Key>
+      <PropertyRef Name="UnitID" />
+    </Key>
+    <Property Name="UnitID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="BaseID" Type="int" Nullable="false" />
+    <Property Name="UnitNumber" Type="nvarchar" Nullable="false" MaxLength="20" />
+    <Property Name="LocationDetail" Type="nvarchar" MaxLength="100" />
+    <Property Name="Branch" Type="nvarchar" Nullable="false" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Login" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="Password" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="RoleID" Type="int" Nullable="false" />
+    <Property Name="PersonnelID" Type="int" />
+  </EntityType>
+  <Association Name="FK__ExerciseS__Exerc__5DCAEF64">
+    <End Role="Exercises" Type="NavyFleetModel.Store.Exercises" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ExerciseShips" Type="NavyFleetModel.Store.ExerciseShips" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Exercises">
+        <PropertyRef Name="ExerciseID" />
+      </Principal>
+      <Dependent Role="ExerciseShips">
+        <PropertyRef Name="ExerciseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ExerciseS__ShipI__5EBF139D">
+    <End Role="Ships" Type="NavyFleetModel.Store.Ships" Multiplicity="1" />
+    <End Role="ExerciseShips" Type="NavyFleetModel.Store.ExerciseShips" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ships">
+        <PropertyRef Name="ShipID" />
+      </Principal>
+      <Dependent Role="ExerciseShips">
+        <PropertyRef Name="ShipID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Exercises__UnitI__571DF1D5">
+    <End Role="Units" Type="NavyFleetModel.Store.Units" Multiplicity="1" />
+    <End Role="Exercises" Type="NavyFleetModel.Store.Exercises" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Units">
+        <PropertyRef Name="UnitID" />
+      </Principal>
+      <Dependent Role="Exercises">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Personnel__UnitI__52593CB8">
+    <End Role="Units" Type="NavyFleetModel.Store.Units" Multiplicity="1" />
+    <End Role="Personnel" Type="NavyFleetModel.Store.Personnel" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Units">
+        <PropertyRef Name="UnitID" />
+      </Principal>
+      <Dependent Role="Personnel">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ships__BaseID__440B1D61">
+    <End Role="Bases" Type="NavyFleetModel.Store.Bases" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Store.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bases">
+        <PropertyRef Name="BaseID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="BaseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ships__ShipTypeI__44FF419A">
+    <End Role="ShipTypes" Type="NavyFleetModel.Store.ShipTypes" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Store.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShipTypes">
+        <PropertyRef Name="ShipTypeID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="ShipTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ships__StatusID__46E78A0C">
+    <End Role="ShipStatuses" Type="NavyFleetModel.Store.ShipStatuses" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Store.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShipStatuses">
+        <PropertyRef Name="StatusID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Units__BaseID__4F7CD00D">
+    <End Role="Bases" Type="NavyFleetModel.Store.Bases" Multiplicity="1" />
+    <End Role="Units" Type="NavyFleetModel.Store.Units" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bases">
+        <PropertyRef Name="BaseID" />
+      </Principal>
+      <Dependent Role="Units">
+        <PropertyRef Name="BaseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__Personnel__6383C8BA">
+    <End Role="Personnel" Type="NavyFleetModel.Store.Personnel" Multiplicity="0..1" />
+    <End Role="Users" Type="NavyFleetModel.Store.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Personnel">
+        <PropertyRef Name="PersonnelID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="PersonnelID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__RoleID__628FA481">
+    <End Role="Roles" Type="NavyFleetModel.Store.Roles" Multiplicity="1" />
+    <End Role="Users" Type="NavyFleetModel.Store.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+<Schema Namespace="NavyFleetModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="NavyFleetEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Bases" EntityType="NavyFleetModel.Bases" />
+    <EntitySet Name="Exercises" EntityType="NavyFleetModel.Exercises" />
+    <EntitySet Name="Personnel" EntityType="NavyFleetModel.Personnel" />
+    <EntitySet Name="Roles" EntityType="NavyFleetModel.Roles" />
+    <EntitySet Name="Ships" EntityType="NavyFleetModel.Ships" />
+    <EntitySet Name="ShipStatuses" EntityType="NavyFleetModel.ShipStatuses" />
+    <EntitySet Name="ShipTypes" EntityType="NavyFleetModel.ShipTypes" />
+    <EntitySet Name="Units" EntityType="NavyFleetModel.Units" />
+    <EntitySet Name="Users" EntityType="NavyFleetModel.Users" />
+    <AssociationSet Name="FK__Ships__BaseID__440B1D61" Association="NavyFleetModel.FK__Ships__BaseID__440B1D61">
+      <End Role="Bases" EntitySet="Bases" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Units__BaseID__4F7CD00D" Association="NavyFleetModel.FK__Units__BaseID__4F7CD00D">
+      <End Role="Bases" EntitySet="Bases" />
+      <End Role="Units" EntitySet="Units" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Exercises__UnitI__571DF1D5" Association="NavyFleetModel.FK__Exercises__UnitI__571DF1D5">
+      <End Role="Units" EntitySet="Units" />
+      <End Role="Exercises" EntitySet="Exercises" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Personnel__UnitI__52593CB8" Association="NavyFleetModel.FK__Personnel__UnitI__52593CB8">
+      <End Role="Units" EntitySet="Units" />
+      <End Role="Personnel" EntitySet="Personnel" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__Personnel__6383C8BA" Association="NavyFleetModel.FK__Users__Personnel__6383C8BA">
+      <End Role="Personnel" EntitySet="Personnel" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__RoleID__628FA481" Association="NavyFleetModel.FK__Users__RoleID__628FA481">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ships__ShipTypeI__44FF419A" Association="NavyFleetModel.FK__Ships__ShipTypeI__44FF419A">
+      <End Role="ShipTypes" EntitySet="ShipTypes" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ships__StatusID__46E78A0C" Association="NavyFleetModel.FK__Ships__StatusID__46E78A0C">
+      <End Role="ShipStatuses" EntitySet="ShipStatuses" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+    <AssociationSet Name="ExerciseShips" Association="NavyFleetModel.ExerciseShips">
+      <End Role="Exercises" EntitySet="Exercises" />
+      <End Role="Ships" EntitySet="Ships" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Bases">
+    <Key>
+      <PropertyRef Name="BaseID" />
+    </Key>
+    <Property Name="BaseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BaseName" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="150" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Ships" Relationship="NavyFleetModel.FK__Ships__BaseID__440B1D61" FromRole="Bases" ToRole="Ships" />
+    <NavigationProperty Name="Units" Relationship="NavyFleetModel.FK__Units__BaseID__4F7CD00D" FromRole="Bases" ToRole="Units" />
+  </EntityType>
+  <EntityType Name="Exercises">
+    <Key>
+      <PropertyRef Name="ExerciseID" />
+    </Key>
+    <Property Name="ExerciseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UnitID" Type="Int32" Nullable="false" />
+    <Property Name="ExerciseDate" Type="DateTime" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="150" Unicode="true" FixedLength="false" />
+    <Property Name="IsConducted" Type="Boolean" Nullable="false" />
+    <Property Name="Score" Type="Int32" />
+    <Property Name="DurationHours" Type="Int32" />
+    <NavigationProperty Name="Units" Relationship="NavyFleetModel.FK__Exercises__UnitI__571DF1D5" FromRole="Exercises" ToRole="Units" />
+    <NavigationProperty Name="Ships" Relationship="NavyFleetModel.ExerciseShips" FromRole="Exercises" ToRole="Ships" />
+  </EntityType>
+  <EntityType Name="Personnel">
+    <Key>
+      <PropertyRef Name="PersonnelID" />
+    </Key>
+    <Property Name="PersonnelID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UnitID" Type="Int32" Nullable="false" />
+    <Property Name="LastName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="FirstName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="MiddleName" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="Position" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="BirthDate" Type="DateTime" Nullable="false" />
+    <Property Name="EnlistmentDate" Type="DateTime" Nullable="false" />
+    <Property Name="YearsOfService" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+    <NavigationProperty Name="Units" Relationship="NavyFleetModel.FK__Personnel__UnitI__52593CB8" FromRole="Personnel" ToRole="Units" />
+    <NavigationProperty Name="Users" Relationship="NavyFleetModel.FK__Users__Personnel__6383C8BA" FromRole="Personnel" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleID" />
+    </Key>
+    <Property Name="RoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Users" Relationship="NavyFleetModel.FK__Users__RoleID__628FA481" FromRole="Roles" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Ships">
+    <Key>
+      <PropertyRef Name="ShipID" />
+    </Key>
+    <Property Name="ShipID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BaseID" Type="Int32" Nullable="false" />
+    <Property Name="ShipNumber" Type="String" Nullable="false" MaxLength="3" Unicode="true" FixedLength="false" />
+    <Property Name="ShipName" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="ShipTypeID" Type="Int32" Nullable="false" />
+    <Property Name="CommissionDate" Type="DateTime" Nullable="false" />
+    <Property Name="OperatingHours" Type="Int32" Nullable="false" />
+    <Property Name="CrewCapacity" Type="Int32" Nullable="false" />
+    <Property Name="StatusID" Type="Int32" Nullable="false" />
+    <Property Name="ImagePath" Type="String" MaxLength="100" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Bases" Relationship="NavyFleetModel.FK__Ships__BaseID__440B1D61" FromRole="Ships" ToRole="Bases" />
+    <NavigationProperty Name="ShipTypes" Relationship="NavyFleetModel.FK__Ships__ShipTypeI__44FF419A" FromRole="Ships" ToRole="ShipTypes" />
+    <NavigationProperty Name="ShipStatuses" Relationship="NavyFleetModel.FK__Ships__StatusID__46E78A0C" FromRole="Ships" ToRole="ShipStatuses" />
+    <NavigationProperty Name="Exercises" Relationship="NavyFleetModel.ExerciseShips" FromRole="Ships" ToRole="Exercises" />
+  </EntityType>
+  <EntityType Name="ShipStatuses">
+    <Key>
+      <PropertyRef Name="StatusID" />
+    </Key>
+    <Property Name="StatusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Ships" Relationship="NavyFleetModel.FK__Ships__StatusID__46E78A0C" FromRole="ShipStatuses" ToRole="Ships" />
+  </EntityType>
+  <EntityType Name="ShipTypes">
+    <Key>
+      <PropertyRef Name="ShipTypeID" />
+    </Key>
+    <Property Name="ShipTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TypeName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Ships" Relationship="NavyFleetModel.FK__Ships__ShipTypeI__44FF419A" FromRole="ShipTypes" ToRole="Ships" />
+  </EntityType>
+  <EntityType Name="Units">
+    <Key>
+      <PropertyRef Name="UnitID" />
+    </Key>
+    <Property Name="UnitID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BaseID" Type="Int32" Nullable="false" />
+    <Property Name="UnitNumber" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+    <Property Name="LocationDetail" Type="String" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="Branch" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Bases" Relationship="NavyFleetModel.FK__Units__BaseID__4F7CD00D" FromRole="Units" ToRole="Bases" />
+    <NavigationProperty Name="Exercises" Relationship="NavyFleetModel.FK__Exercises__UnitI__571DF1D5" FromRole="Units" ToRole="Exercises" />
+    <NavigationProperty Name="Personnel" Relationship="NavyFleetModel.FK__Personnel__UnitI__52593CB8" FromRole="Units" ToRole="Personnel" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Login" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="Password" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="RoleID" Type="Int32" Nullable="false" />
+    <Property Name="PersonnelID" Type="Int32" />
+    <NavigationProperty Name="Personnel" Relationship="NavyFleetModel.FK__Users__Personnel__6383C8BA" FromRole="Users" ToRole="Personnel" />
+    <NavigationProperty Name="Roles" Relationship="NavyFleetModel.FK__Users__RoleID__628FA481" FromRole="Users" ToRole="Roles" />
+  </EntityType>
+  <Association Name="FK__Ships__BaseID__440B1D61">
+    <End Role="Bases" Type="NavyFleetModel.Bases" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bases">
+        <PropertyRef Name="BaseID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="BaseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Units__BaseID__4F7CD00D">
+    <End Role="Bases" Type="NavyFleetModel.Bases" Multiplicity="1" />
+    <End Role="Units" Type="NavyFleetModel.Units" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bases">
+        <PropertyRef Name="BaseID" />
+      </Principal>
+      <Dependent Role="Units">
+        <PropertyRef Name="BaseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Exercises__UnitI__571DF1D5">
+    <End Role="Units" Type="NavyFleetModel.Units" Multiplicity="1" />
+    <End Role="Exercises" Type="NavyFleetModel.Exercises" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Units">
+        <PropertyRef Name="UnitID" />
+      </Principal>
+      <Dependent Role="Exercises">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Personnel__UnitI__52593CB8">
+    <End Role="Units" Type="NavyFleetModel.Units" Multiplicity="1" />
+    <End Role="Personnel" Type="NavyFleetModel.Personnel" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Units">
+        <PropertyRef Name="UnitID" />
+      </Principal>
+      <Dependent Role="Personnel">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__Personnel__6383C8BA">
+    <End Role="Personnel" Type="NavyFleetModel.Personnel" Multiplicity="0..1" />
+    <End Role="Users" Type="NavyFleetModel.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Personnel">
+        <PropertyRef Name="PersonnelID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="PersonnelID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__RoleID__628FA481">
+    <End Role="Roles" Type="NavyFleetModel.Roles" Multiplicity="1" />
+    <End Role="Users" Type="NavyFleetModel.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ships__ShipTypeI__44FF419A">
+    <End Role="ShipTypes" Type="NavyFleetModel.ShipTypes" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShipTypes">
+        <PropertyRef Name="ShipTypeID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="ShipTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ships__StatusID__46E78A0C">
+    <End Role="ShipStatuses" Type="NavyFleetModel.ShipStatuses" Multiplicity="1" />
+    <End Role="Ships" Type="NavyFleetModel.Ships" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShipStatuses">
+        <PropertyRef Name="StatusID" />
+      </Principal>
+      <Dependent Role="Ships">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="ExerciseShips">
+    <End Role="Exercises" Type="NavyFleetModel.Exercises" Multiplicity="*" />
+    <End Role="Ships" Type="NavyFleetModel.Ships" Multiplicity="*" />
+  </Association>
+</Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="NavyFleetModelStoreContainer" CdmEntityContainer="NavyFleetEntities">
+    <EntitySetMapping Name="Bases">
+      <EntityTypeMapping TypeName="NavyFleetModel.Bases">
+        <MappingFragment StoreEntitySet="Bases">
+          <ScalarProperty Name="BaseID" ColumnName="BaseID" />
+          <ScalarProperty Name="BaseName" ColumnName="BaseName" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Exercises">
+      <EntityTypeMapping TypeName="NavyFleetModel.Exercises">
+        <MappingFragment StoreEntitySet="Exercises">
+          <ScalarProperty Name="ExerciseID" ColumnName="ExerciseID" />
+          <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+          <ScalarProperty Name="ExerciseDate" ColumnName="ExerciseDate" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsConducted" ColumnName="IsConducted" />
+          <ScalarProperty Name="Score" ColumnName="Score" />
+          <ScalarProperty Name="DurationHours" ColumnName="DurationHours" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Personnel">
+      <EntityTypeMapping TypeName="NavyFleetModel.Personnel">
+        <MappingFragment StoreEntitySet="Personnel">
+          <ScalarProperty Name="PersonnelID" ColumnName="PersonnelID" />
+          <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+          <ScalarProperty Name="Position" ColumnName="Position" />
+          <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+          <ScalarProperty Name="EnlistmentDate" ColumnName="EnlistmentDate" />
+          <ScalarProperty Name="YearsOfService" ColumnName="YearsOfService" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Roles">
+      <EntityTypeMapping TypeName="NavyFleetModel.Roles">
+        <MappingFragment StoreEntitySet="Roles">
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Ships">
+      <EntityTypeMapping TypeName="NavyFleetModel.Ships">
+        <MappingFragment StoreEntitySet="Ships">
+          <ScalarProperty Name="ShipID" ColumnName="ShipID" />
+          <ScalarProperty Name="BaseID" ColumnName="BaseID" />
+          <ScalarProperty Name="ShipNumber" ColumnName="ShipNumber" />
+          <ScalarProperty Name="ShipName" ColumnName="ShipName" />
+          <ScalarProperty Name="ShipTypeID" ColumnName="ShipTypeID" />
+          <ScalarProperty Name="CommissionDate" ColumnName="CommissionDate" />
+          <ScalarProperty Name="OperatingHours" ColumnName="OperatingHours" />
+          <ScalarProperty Name="CrewCapacity" ColumnName="CrewCapacity" />
+          <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShipStatuses">
+      <EntityTypeMapping TypeName="NavyFleetModel.ShipStatuses">
+        <MappingFragment StoreEntitySet="ShipStatuses">
+          <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+          <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShipTypes">
+      <EntityTypeMapping TypeName="NavyFleetModel.ShipTypes">
+        <MappingFragment StoreEntitySet="ShipTypes">
+          <ScalarProperty Name="ShipTypeID" ColumnName="ShipTypeID" />
+          <ScalarProperty Name="TypeName" ColumnName="TypeName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Units">
+      <EntityTypeMapping TypeName="NavyFleetModel.Units">
+        <MappingFragment StoreEntitySet="Units">
+          <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+          <ScalarProperty Name="BaseID" ColumnName="BaseID" />
+          <ScalarProperty Name="UnitNumber" ColumnName="UnitNumber" />
+          <ScalarProperty Name="LocationDetail" ColumnName="LocationDetail" />
+          <ScalarProperty Name="Branch" ColumnName="Branch" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users">
+      <EntityTypeMapping TypeName="NavyFleetModel.Users">
+        <MappingFragment StoreEntitySet="Users">
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="PersonnelID" ColumnName="PersonnelID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="ExerciseShips" TypeName="NavyFleetModel.ExerciseShips" StoreEntitySet="ExerciseShips">
+      <EndProperty Name="Exercises">
+        <ScalarProperty Name="ExerciseID" ColumnName="ExerciseID" />
+      </EndProperty>
+      <EndProperty Name="Ships">
+        <ScalarProperty Name="ShipID" ColumnName="ShipID" />
+      </EndProperty>
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
